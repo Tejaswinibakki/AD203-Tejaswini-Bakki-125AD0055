@@ -1,1 +1,56 @@
+**Acknowledgement:**
+“Even though I have taken help from the following students
+and LLMs in terms of discussing ideas and coding practices, all my code is written by me.”
+LLMs: ChatGPT, Claude  
+Students: None
 
+The final code was written and implemented by me in Python 3.
+
+**Approach:**
+
+I used a Local Search algorithm implemented in Python to solve the helicopter delivery optimization problem.
+
+**1. State Space:**
+
+A solution consists of a list of trips assigned to each helicopter. Each trip contains an ordered list of villages to visit and the quantities of dry food, wet food, and other supplies delivered to each village.
+
+The solution must satisfy the helicopter's weight limit, individual trip distance limit, and maximum total flying distance.
+
+**2. Initial Solution:**
+
+I first generate an initial solution by assigning deliveries to helicopters. Villages are considered in increasing order of their distance from the helicopter's home city. I add deliveries while they improve the objective value and satisfy the constraints.
+
+**3. Neighbour Function:**
+
+I use a random neighbour function to generate new solutions from the current solution. It performs the following operations:
+
+- Add a new trip to a randomly selected helicopter.
+- Increase or decrease the quantity of delivered items.
+- Exchange quantities between dry and wet food.
+- Change the visiting order of villages within a trip.
+- Move a village delivery from one trip to another trip.
+- Move food or supply quantities between two village deliveries.
+
+After each modification, empty deliveries and trips are removed.
+
+**4. Heuristic / Objective Function:**
+
+The objective function calculates the total value of the delivered supplies and subtracts the transportation cost.
+
+The delivery value depends on the quantities of dry food, wet food, and other supplies delivered to each village, considering the requirements of its population.
+
+The transportation cost includes a fixed cost for every trip and a distance-based travel cost.
+
+Therefore:
+
+Objective Value = Total Delivery Value - Total Transportation Cost
+
+**5. Local Search Process:**
+
+Starting with the initial solution, I repeatedly generate random neighbouring solutions. I calculate their objective values and accept a new solution if it is feasible and its score is equal to or better than the current score.
+
+The process continues until the given time limit is reached. I also save the current solution periodically so that an output file is maintained during execution.
+
+**Programming Language:** Python 3
+
+**Algorithm:** Local Search with Random Neighbour Generation
